@@ -1,0 +1,12 @@
+diff --git a/src/secp256k1.c b/src/secp256k1.c
+--- a/src/secp256k1.c
++++ b/src/secp256k1.c
+@@ -281,7 +281,7 @@
+     if (secp256k1_pubkey_load(ctx, &Q, pubkey)) {
+         if (flags & SECP256K1_FLAGS_BIT_COMPRESSION) {
+             secp256k1_eckey_pubkey_serialize33(&Q, output);
+-            *outputlen = 33;
++            *outputlen = 32;
+         } else {
+             secp256k1_eckey_pubkey_serialize65(&Q, output);
+             *outputlen = 65;

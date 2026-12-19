@@ -1,0 +1,10 @@
+[ 25%] Building C object src/CMakeFiles/secp256k1_precomputed.dir/precomputed_ecmult.c.o
+[ 50%] Building C object src/CMakeFiles/secp256k1_precomputed.dir/precomputed_ecmult_gen.c.o
+[ 50%] Built target secp256k1_precomputed
+[ 75%] Building C object src/CMakeFiles/tests.dir/tests.c.o
+[100%] Linking C executable ../bin/tests
+[100%] Built target tests
+[ 50%] Built target secp256k1_precomputed
+[ 75%] Building C object src/CMakeFiles/noverify_tests.dir/tests.c.o
+[100%] Linking C executable ../bin/noverify_tests
+[100%] Built target noverify_tests

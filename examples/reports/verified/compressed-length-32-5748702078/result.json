@@ -1,0 +1,314 @@
+{
+  "schema": 1,
+  "id": "compressed-length-32",
+  "metadata": {
+    "title": "Report a compressed serialization length of 32 instead of 33",
+    "location": "src/secp256k1.c:284 \u2014 secp256k1_ec_pubkey_serialize",
+    "explanation": "Report an output length of 32 instead of 33 for compressed public keys while leaving the serialized bytes, success return, and uncompressed path unchanged.",
+    "based_on": "libsecp256k1 v0.7.1 (1a53f4961f337b4d166c25fce72ef0dc88806618)"
+  },
+  "config": {
+    "repo": "/path/to/secp256k1",
+    "revision": "1a53f4961f337b4d166c25fce72ef0dc88806618",
+    "mutants": "/path/to/odysseus/mutants",
+    "output": "/path/to/odysseus/examples/reports/verified",
+    "tests": "both",
+    "test_args": [
+      "--iterations=1",
+      "--seed=00000000000000000000000000000001",
+      "--log=1",
+      "--jobs=0"
+    ],
+    "cmake_args": [
+
+    ],
+    "test_patch": "",
+    "setup_timeout": 60,
+    "build_timeout": 180,
+    "test_timeout": 60
+  },
+  "commit": "1a53f4961f337b4d166c25fce72ef0dc88806618",
+  "outcome": "detected",
+  "original": "passed",
+  "reason": "tests reported a native CHECK assertion failure",
+  "cleanup": "private source and both build trees discarded",
+  "directory": "/path/to/odysseus/examples/reports/verified/compressed-length-32-5748702078",
+  "steps": [
+    {
+      "name": "resolve-revision",
+      "command": [
+        "git",
+        "rev-parse",
+        "--verify",
+        "--end-of-options",
+        "1a53f4961f337b4d166c25fce72ef0dc88806618^{commit}"
+      ],
+      "cwd": "/path/to/secp256k1",
+      "log": "01-resolve-revision.log",
+      "result": {
+        "started": true,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "error": ""
+      }
+    },
+    {
+      "name": "clone",
+      "command": [
+        "git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "clone",
+        "--quiet",
+        "--no-hardlinks",
+        "--no-checkout",
+        "--",
+        "/path/to/secp256k1",
+        "/path/to/odysseus/examples/reports/verified/compressed-length-32-5748702078/work/source"
+      ],
+      "cwd": "/path/to/odysseus/examples/reports/verified/compressed-length-32-5748702078/work",
+      "log": "02-clone.log",
+      "result": {
+        "started": true,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "error": ""
+      }
+    },
+    {
+      "name": "checkout",
+      "command": [
+        "git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-C",
+        "/path/to/odysseus/examples/reports/verified/compressed-length-32-5748702078/work/source",
+        "checkout",
+        "--detach",
+        "1a53f4961f337b4d166c25fce72ef0dc88806618"
+      ],
+      "cwd": "/path/to/odysseus/examples/reports/verified/compressed-length-32-5748702078/work",
+      "log": "03-checkout.log",
+      "result": {
+        "started": true,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "error": ""
+      }
+    },
+    {
+      "name": "original-configure",
+      "command": [
+        "cmake",
+        "-S",
+        "/path/to/odysseus/examples/reports/verified/compressed-length-32-5748702078/work/source",
+        "-B",
+        "/path/to/odysseus/examples/reports/verified/compressed-length-32-5748702078/work/baseline-build",
+        "-G",
+        "Unix Makefiles",
+        "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+        "-DSECP256K1_BUILD_TESTS=ON",
+        "-DSECP256K1_BUILD_BENCHMARK=OFF",
+        "-DSECP256K1_BUILD_EXHAUSTIVE_TESTS=OFF",
+        "-DSECP256K1_BUILD_CTIME_TESTS=OFF",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+      ],
+      "cwd": "/path/to/odysseus/examples/reports/verified/compressed-length-32-5748702078/work/source",
+      "log": "04-original-configure.log",
+      "result": {
+        "started": true,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "error": ""
+      }
+    },
+    {
+      "name": "original-build",
+      "command": [
+        "cmake",
+        "--build",
+        "/path/to/odysseus/examples/reports/verified/compressed-length-32-5748702078/work/baseline-build",
+        "--parallel",
+        "1",
+        "--target",
+        "tests",
+        "noverify_tests"
+      ],
+      "cwd": "/path/to/odysseus/examples/reports/verified/compressed-length-32-5748702078/work/source",
+      "log": "05-original-build.log",
+      "result": {
+        "started": true,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "error": ""
+      }
+    },
+    {
+      "name": "original-tests",
+      "command": [
+        "/path/to/odysseus/examples/reports/verified/compressed-length-32-5748702078/work/baseline-build/bin/tests",
+        "--iterations=1",
+        "--seed=00000000000000000000000000000001",
+        "--log=1",
+        "--jobs=0"
+      ],
+      "cwd": "/path/to/odysseus/examples/reports/verified/compressed-length-32-5748702078/work/baseline-build",
+      "log": "06-original-tests.log",
+      "result": {
+        "started": true,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "error": ""
+      }
+    },
+    {
+      "name": "original-noverify_tests",
+      "command": [
+        "/path/to/odysseus/examples/reports/verified/compressed-length-32-5748702078/work/baseline-build/bin/noverify_tests",
+        "--iterations=1",
+        "--seed=00000000000000000000000000000001",
+        "--log=1",
+        "--jobs=0"
+      ],
+      "cwd": "/path/to/odysseus/examples/reports/verified/compressed-length-32-5748702078/work/baseline-build",
+      "log": "07-original-noverify_tests.log",
+      "result": {
+        "started": true,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "error": ""
+      }
+    },
+    {
+      "name": "check-mutant",
+      "command": [
+        "git",
+        "apply",
+        "--check",
+        "--",
+        "/path/to/odysseus/examples/reports/verified/compressed-length-32-5748702078/change.patch"
+      ],
+      "cwd": "/path/to/odysseus/examples/reports/verified/compressed-length-32-5748702078/work/source",
+      "log": "08-check-mutant.log",
+      "result": {
+        "started": true,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "error": ""
+      }
+    },
+    {
+      "name": "apply-mutant",
+      "command": [
+        "git",
+        "apply",
+        "--",
+        "/path/to/odysseus/examples/reports/verified/compressed-length-32-5748702078/change.patch"
+      ],
+      "cwd": "/path/to/odysseus/examples/reports/verified/compressed-length-32-5748702078/work/source",
+      "log": "09-apply-mutant.log",
+      "result": {
+        "started": true,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "error": ""
+      }
+    },
+    {
+      "name": "mutant-configure",
+      "command": [
+        "cmake",
+        "-S",
+        "/path/to/odysseus/examples/reports/verified/compressed-length-32-5748702078/work/source",
+        "-B",
+        "/path/to/odysseus/examples/reports/verified/compressed-length-32-5748702078/work/mutant-build",
+        "-G",
+        "Unix Makefiles",
+        "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+        "-DSECP256K1_BUILD_TESTS=ON",
+        "-DSECP256K1_BUILD_BENCHMARK=OFF",
+        "-DSECP256K1_BUILD_EXHAUSTIVE_TESTS=OFF",
+        "-DSECP256K1_BUILD_CTIME_TESTS=OFF",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+      ],
+      "cwd": "/path/to/odysseus/examples/reports/verified/compressed-length-32-5748702078/work/source",
+      "log": "10-mutant-configure.log",
+      "result": {
+        "started": true,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "error": ""
+      }
+    },
+    {
+      "name": "mutant-build",
+      "command": [
+        "cmake",
+        "--build",
+        "/path/to/odysseus/examples/reports/verified/compressed-length-32-5748702078/work/mutant-build",
+        "--parallel",
+        "1",
+        "--target",
+        "tests",
+        "noverify_tests"
+      ],
+      "cwd": "/path/to/odysseus/examples/reports/verified/compressed-length-32-5748702078/work/source",
+      "log": "11-mutant-build.log",
+      "result": {
+        "started": true,
+        "exit_code": 0,
+        "signal": 0,
+        "timed_out": false,
+        "error": ""
+      }
+    },
+    {
+      "name": "mutant-tests",
+      "command": [
+        "/path/to/odysseus/examples/reports/verified/compressed-length-32-5748702078/work/mutant-build/bin/tests",
+        "--iterations=1",
+        "--seed=00000000000000000000000000000001",
+        "--log=1",
+        "--jobs=0"
+      ],
+      "cwd": "/path/to/odysseus/examples/reports/verified/compressed-length-32-5748702078/work/mutant-build",
+      "log": "12-mutant-tests.log",
+      "result": {
+        "started": true,
+        "exit_code": 134,
+        "signal": 6,
+        "timed_out": false,
+        "error": ""
+      }
+    },
+    {
+      "name": "mutant-noverify_tests",
+      "command": [
+        "/path/to/odysseus/examples/reports/verified/compressed-length-32-5748702078/work/mutant-build/bin/noverify_tests",
+        "--iterations=1",
+        "--seed=00000000000000000000000000000001",
+        "--log=1",
+        "--jobs=0"
+      ],
+      "cwd": "/path/to/odysseus/examples/reports/verified/compressed-length-32-5748702078/work/mutant-build",
+      "log": "13-mutant-noverify_tests.log",
+      "result": {
+        "started": true,
+        "exit_code": 134,
+        "signal": 6,
+        "timed_out": false,
+        "error": ""
+      }
+    }
+  ]
+}

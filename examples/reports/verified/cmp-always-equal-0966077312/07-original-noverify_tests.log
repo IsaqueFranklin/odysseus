@@ -1,0 +1,193 @@
+iterations = 1
+jobs = 0. Sequential execution.
+Running xoshiro256pp_tests..
+Test xoshiro256pp_tests PASSED (0.000 sec)
+random seed = 00000000000000000000000000000001
+Running selftest_tests..
+Test selftest_tests PASSED (0.000 sec)
+Running all_proper_context_tests..
+Test all_proper_context_tests PASSED (0.001 sec)
+Running all_static_context_tests..
+Test all_static_context_tests PASSED (0.000 sec)
+Running deprecated_context_flags_test..
+Test deprecated_context_flags_test PASSED (0.000 sec)
+Running scratch_tests..
+Test scratch_tests PASSED (0.000 sec)
+Running int128_tests..
+Test int128_tests PASSED (0.001 sec)
+Running ctz_tests..
+Test ctz_tests PASSED (0.000 sec)
+Running modinv_tests..
+Test modinv_tests PASSED (0.115 sec)
+Running inverse_tests..
+Test inverse_tests PASSED (0.034 sec)
+Running sha256_known_output_tests..
+Skipping run_sha256_known_output_tests 1000000 (iteration count too low)
+Test sha256_known_output_tests PASSED (0.000 sec)
+Running sha256_counter_tests..
+Test sha256_counter_tests PASSED (0.000 sec)
+Running hmac_sha256_tests..
+Test hmac_sha256_tests PASSED (0.000 sec)
+Running rfc6979_hmac_sha256_tests..
+Test rfc6979_hmac_sha256_tests PASSED (0.000 sec)
+Running tagged_sha256_tests..
+Test tagged_sha256_tests PASSED (0.000 sec)
+Running scalar_tests..
+Test scalar_tests PASSED (0.001 sec)
+Running field_half..
+Test field_half PASSED (0.000 sec)
+Running field_misc..
+Test field_misc PASSED (0.000 sec)
+Running field_convert..
+Test field_convert PASSED (0.000 sec)
+Running field_be32_overflow..
+Test field_be32_overflow PASSED (0.000 sec)
+Running fe_mul..
+Test fe_mul PASSED (0.032 sec)
+Running sqr..
+Test sqr PASSED (0.000 sec)
+Running sqrt..
+Test sqrt PASSED (0.001 sec)
+Running ge..
+Test ge PASSED (0.038 sec)
+Running gej..
+Test gej PASSED (0.000 sec)
+Running group_decompress..
+Test group_decompress PASSED (0.000 sec)
+Running ecmult_pre_g..
+Test ecmult_pre_g PASSED (0.001 sec)
+Running wnaf..
+Test wnaf PASSED (0.000 sec)
+Running point_times_order..
+Test point_times_order PASSED (0.010 sec)
+Running ecmult_near_split_bound..
+Test ecmult_near_split_bound PASSED (0.009 sec)
+Running ecmult_chain..
+Test ecmult_chain PASSED (0.003 sec)
+Running ecmult_constants..
+Skipping test_ecmult_constants_sha 2048 (iteration count too low)
+Skipping test_ecmult_constants_2bit (iteration count too low)
+Test ecmult_constants PASSED (0.062 sec)
+Running ecmult_gen_blind..
+Test ecmult_gen_blind PASSED (0.000 sec)
+Running ecmult_const_tests..
+Test ecmult_const_tests PASSED (0.003 sec)
+Running ecmult_multi_tests..
+Test ecmult_multi_tests PASSED (1.024 sec)
+Running ec_combine..
+Test ec_combine PASSED (0.001 sec)
+Running endomorphism_tests..
+Test endomorphism_tests PASSED (0.000 sec)
+Running ec_pubkey_parse_test..
+Test ec_pubkey_parse_test PASSED (0.002 sec)
+Running eckey_edge_case_test..
+Test eckey_edge_case_test PASSED (0.000 sec)
+Running eckey_negate_test..
+Test eckey_negate_test PASSED (0.000 sec)
+Running test_ecdh_api..
+Test test_ecdh_api PASSED (0.000 sec)
+Running test_ecdh_generator_basepoint..
+Test test_ecdh_generator_basepoint PASSED (0.000 sec)
+Running test_bad_scalar..
+Test test_bad_scalar PASSED (0.000 sec)
+Running test_result_basepoint..
+Test test_result_basepoint PASSED (0.000 sec)
+Running test_ecdh_wycheproof..
+Test test_ecdh_wycheproof PASSED (0.008 sec)
+Running ec_illegal_argument_tests..
+Test ec_illegal_argument_tests PASSED (0.000 sec)
+Running pubkey_comparison..
+Test pubkey_comparison PASSED (0.000 sec)
+Running pubkey_sort..
+Test pubkey_sort PASSED (0.000 sec)
+Running random_pubkeys..
+Test random_pubkeys PASSED (0.000 sec)
+Running ecdsa_der_parse..
+Test ecdsa_der_parse PASSED (0.001 sec)
+Running ecdsa_sign_verify..
+Test ecdsa_sign_verify PASSED (0.001 sec)
+Running ecdsa_end_to_end..
+Test ecdsa_end_to_end PASSED (0.014 sec)
+Running ecdsa_edge_cases..
+Test ecdsa_edge_cases PASSED (0.014 sec)
+Running ecdsa_wycheproof..
+Test ecdsa_wycheproof PASSED (0.003 sec)
+Running test_xonly_pubkey..
+Test test_xonly_pubkey PASSED (0.000 sec)
+Running test_xonly_pubkey_tweak..
+Test test_xonly_pubkey_tweak PASSED (0.000 sec)
+Running test_xonly_pubkey_tweak_check..
+Test test_xonly_pubkey_tweak_check PASSED (0.000 sec)
+Running test_xonly_pubkey_tweak_recursive..
+Test test_xonly_pubkey_tweak_recursive PASSED (0.001 sec)
+Running test_xonly_pubkey_comparison..
+Test test_xonly_pubkey_comparison PASSED (0.000 sec)
+Running test_keypair..
+Test test_keypair PASSED (0.000 sec)
+Running test_keypair_add..
+Test test_keypair_add PASSED (0.000 sec)
+Running nonce_function_bip340_tests..
+Test nonce_function_bip340_tests PASSED (0.000 sec)
+Running test_schnorrsig_api..
+Test test_schnorrsig_api PASSED (0.000 sec)
+Running test_schnorrsig_sha256_tagged..
+Test test_schnorrsig_sha256_tagged PASSED (0.000 sec)
+Running test_schnorrsig_bip_vectors..
+Test test_schnorrsig_bip_vectors PASSED (0.001 sec)
+Running test_schnorrsig_sign..
+Test test_schnorrsig_sign PASSED (0.000 sec)
+Running test_schnorrsig_sign_verify..
+Test test_schnorrsig_sign_verify PASSED (0.000 sec)
+Running test_schnorrsig_taproot..
+Test test_schnorrsig_taproot PASSED (0.000 sec)
+Running musig_simple_test..
+Test musig_simple_test PASSED (0.000 sec)
+Running musig_api_tests..
+Test musig_api_tests PASSED (0.001 sec)
+Running musig_nonce_test..
+Test musig_nonce_test PASSED (0.000 sec)
+Running musig_tweak_test..
+Test musig_tweak_test PASSED (0.001 sec)
+Running sha256_tag_test..
+Test sha256_tag_test PASSED (0.000 sec)
+Running musig_test_vectors_keyagg..
+Test musig_test_vectors_keyagg PASSED (0.000 sec)
+Running musig_test_vectors_noncegen..
+Test musig_test_vectors_noncegen PASSED (0.000 sec)
+Running musig_test_vectors_nonceagg..
+Test musig_test_vectors_nonceagg PASSED (0.000 sec)
+Running musig_test_vectors_signverify..
+Test musig_test_vectors_signverify PASSED (0.001 sec)
+Running musig_test_vectors_tweak..
+Test musig_test_vectors_tweak PASSED (0.001 sec)
+Running musig_test_vectors_sigagg..
+Test musig_test_vectors_sigagg PASSED (0.000 sec)
+Running musig_test_static_nonce_gen_counter..
+Test musig_test_static_nonce_gen_counter PASSED (0.000 sec)
+Running ellswift_encoding_test_vectors_tests..
+Test ellswift_encoding_test_vectors_tests PASSED (0.001 sec)
+Running ellswift_decoding_test_vectors_tests..
+Test ellswift_decoding_test_vectors_tests PASSED (0.000 sec)
+Running ellswift_xdh_test_vectors_tests..
+Test ellswift_xdh_test_vectors_tests PASSED (0.000 sec)
+Running ellswift_encode_decode_roundtrip_tests..
+Test ellswift_encode_decode_roundtrip_tests PASSED (0.025 sec)
+Running ellswift_create_tests..
+Test ellswift_create_tests PASSED (0.014 sec)
+Running ellswift_compute_shared_secret_tests..
+Test ellswift_compute_shared_secret_tests PASSED (0.030 sec)
+Running ellswift_xdh_correctness_tests..
+Test ellswift_xdh_correctness_tests PASSED (0.047 sec)
+Running ellswift_hash_init_tests..
+Test ellswift_hash_init_tests PASSED (0.000 sec)
+Running hsort_tests..
+Test hsort_tests PASSED (0.000 sec)
+Running secp256k1_memczero_test..
+Test secp256k1_memczero_test PASSED (0.000 sec)
+Running secp256k1_is_zero_array_test..
+Test secp256k1_is_zero_array_test PASSED (0.000 sec)
+Running secp256k1_byteorder_tests..
+Test secp256k1_byteorder_tests PASSED (0.000 sec)
+Running cmov_tests..
+Test cmov_tests PASSED (0.000 sec)
+Total execution time: 1.503 seconds

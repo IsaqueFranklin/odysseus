@@ -1,0 +1,5 @@
+iterations = 1
+jobs = 0. Sequential execution.
+random seed = 00000000000000000000000000000001
+Running sort_return_value_regression..
+/path/to/odysseus/examples/reports/verified/sort-return-zero-8427077850/work/source/src/tests.c:6632: test condition failed: secp256k1_ec_pubkey_sort(CTX, pk_test, n_pk) == 1

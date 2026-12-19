@@ -1,0 +1,6 @@
+iterations = 1
+jobs = 0. Sequential execution.
+random seed = 00000000000000000000000000000001
+Running sort_return_value_regression..
+Test sort_return_value_regression PASSED (0.000 sec)
+Total execution time: 0.001 seconds

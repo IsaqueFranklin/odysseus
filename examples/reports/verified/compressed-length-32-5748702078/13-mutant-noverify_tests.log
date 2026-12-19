@@ -1,0 +1,82 @@
+iterations = 1
+jobs = 0. Sequential execution.
+Running xoshiro256pp_tests..
+Test xoshiro256pp_tests PASSED (0.000 sec)
+random seed = 00000000000000000000000000000001
+Running selftest_tests..
+Test selftest_tests PASSED (0.000 sec)
+Running all_proper_context_tests..
+Test all_proper_context_tests PASSED (0.000 sec)
+Running all_static_context_tests..
+Test all_static_context_tests PASSED (0.000 sec)
+Running deprecated_context_flags_test..
+Test deprecated_context_flags_test PASSED (0.000 sec)
+Running scratch_tests..
+Test scratch_tests PASSED (0.000 sec)
+Running int128_tests..
+Test int128_tests PASSED (0.000 sec)
+Running ctz_tests..
+Test ctz_tests PASSED (0.000 sec)
+Running modinv_tests..
+Test modinv_tests PASSED (0.102 sec)
+Running inverse_tests..
+Test inverse_tests PASSED (0.036 sec)
+Running sha256_known_output_tests..
+Skipping run_sha256_known_output_tests 1000000 (iteration count too low)
+Test sha256_known_output_tests PASSED (0.000 sec)
+Running sha256_counter_tests..
+Test sha256_counter_tests PASSED (0.000 sec)
+Running hmac_sha256_tests..
+Test hmac_sha256_tests PASSED (0.000 sec)
+Running rfc6979_hmac_sha256_tests..
+Test rfc6979_hmac_sha256_tests PASSED (0.000 sec)
+Running tagged_sha256_tests..
+Test tagged_sha256_tests PASSED (0.000 sec)
+Running scalar_tests..
+Test scalar_tests PASSED (0.001 sec)
+Running field_half..
+Test field_half PASSED (0.000 sec)
+Running field_misc..
+Test field_misc PASSED (0.000 sec)
+Running field_convert..
+Test field_convert PASSED (0.000 sec)
+Running field_be32_overflow..
+Test field_be32_overflow PASSED (0.000 sec)
+Running fe_mul..
+Test fe_mul PASSED (0.035 sec)
+Running sqr..
+Test sqr PASSED (0.000 sec)
+Running sqrt..
+Test sqrt PASSED (0.001 sec)
+Running ge..
+Test ge PASSED (0.040 sec)
+Running gej..
+Test gej PASSED (0.000 sec)
+Running group_decompress..
+Test group_decompress PASSED (0.000 sec)
+Running ecmult_pre_g..
+Test ecmult_pre_g PASSED (0.001 sec)
+Running wnaf..
+Test wnaf PASSED (0.000 sec)
+Running point_times_order..
+Test point_times_order PASSED (0.010 sec)
+Running ecmult_near_split_bound..
+Test ecmult_near_split_bound PASSED (0.009 sec)
+Running ecmult_chain..
+Test ecmult_chain PASSED (0.003 sec)
+Running ecmult_constants..
+Skipping test_ecmult_constants_sha 2048 (iteration count too low)
+Skipping test_ecmult_constants_2bit (iteration count too low)
+Test ecmult_constants PASSED (0.067 sec)
+Running ecmult_gen_blind..
+Test ecmult_gen_blind PASSED (0.000 sec)
+Running ecmult_const_tests..
+Test ecmult_const_tests PASSED (0.003 sec)
+Running ecmult_multi_tests..
+Test ecmult_multi_tests PASSED (1.062 sec)
+Running ec_combine..
+Test ec_combine PASSED (0.001 sec)
+Running endomorphism_tests..
+Test endomorphism_tests PASSED (0.000 sec)
+Running ec_pubkey_parse_test..
+/path/to/odysseus/examples/reports/verified/compressed-length-32-5748702078/work/source/src/tests.c:5728: test condition failed: outl == 33

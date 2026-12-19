@@ -1,0 +1,32 @@
+[
+{
+  "directory": "/path/to/odysseus/examples/reports/verified/sort-return-zero-8427077850/work/mutant-build/src",
+  "command": "/usr/bin/cc -DCOMB_BLOCKS=43 -DCOMB_TEETH=6 -DECMULT_WINDOW_SIZE=15 -DENABLE_MODULE_ECDH=1 -DENABLE_MODULE_ELLSWIFT=1 -DENABLE_MODULE_EXTRAKEYS=1 -DENABLE_MODULE_MUSIG=1 -DENABLE_MODULE_SCHNORRSIG=1  -O2 -g  -std=c90 -arch arm64 -fPIC -Wall -pedantic -Wcast-align -Wconditional-uninitialized -Wextra -Wnested-externs -Wno-long-long -Wno-overlength-strings -Wno-unused-function -Wreserved-identifier -Wshadow -Wstrict-prototypes -Wundef -o CMakeFiles/secp256k1_precomputed.dir/precomputed_ecmult.c.o -c /path/to/odysseus/examples/reports/verified/sort-return-zero-8427077850/work/source/src/precomputed_ecmult.c",
+  "file": "/path/to/odysseus/examples/reports/verified/sort-return-zero-8427077850/work/source/src/precomputed_ecmult.c",
+  "output": "src/CMakeFiles/secp256k1_precomputed.dir/precomputed_ecmult.c.o"
+},
+{
+  "directory": "/path/to/odysseus/examples/reports/verified/sort-return-zero-8427077850/work/mutant-build/src",
+  "command": "/usr/bin/cc -DCOMB_BLOCKS=43 -DCOMB_TEETH=6 -DECMULT_WINDOW_SIZE=15 -DENABLE_MODULE_ECDH=1 -DENABLE_MODULE_ELLSWIFT=1 -DENABLE_MODULE_EXTRAKEYS=1 -DENABLE_MODULE_MUSIG=1 -DENABLE_MODULE_SCHNORRSIG=1  -O2 -g  -std=c90 -arch arm64 -fPIC -Wall -pedantic -Wcast-align -Wconditional-uninitialized -Wextra -Wnested-externs -Wno-long-long -Wno-overlength-strings -Wno-unused-function -Wreserved-identifier -Wshadow -Wstrict-prototypes -Wundef -o CMakeFiles/secp256k1_precomputed.dir/precomputed_ecmult_gen.c.o -c /path/to/odysseus/examples/reports/verified/sort-return-zero-8427077850/work/source/src/precomputed_ecmult_gen.c",
+  "file": "/path/to/odysseus/examples/reports/verified/sort-return-zero-8427077850/work/source/src/precomputed_ecmult_gen.c",
+  "output": "src/CMakeFiles/secp256k1_precomputed.dir/precomputed_ecmult_gen.c.o"
+},
+{
+  "directory": "/path/to/odysseus/examples/reports/verified/sort-return-zero-8427077850/work/mutant-build/src",
+  "command": "/usr/bin/cc -DCOMB_BLOCKS=43 -DCOMB_TEETH=6 -DECMULT_WINDOW_SIZE=15 -DENABLE_MODULE_ECDH=1 -DENABLE_MODULE_ELLSWIFT=1 -DENABLE_MODULE_EXTRAKEYS=1 -DENABLE_MODULE_MUSIG=1 -DENABLE_MODULE_SCHNORRSIG=1 -Dsecp256k1_EXPORTS  -O2 -g  -std=c90 -arch arm64 -fPIC -Wall -pedantic -Wcast-align -Wconditional-uninitialized -Wextra -Wnested-externs -Wno-long-long -Wno-overlength-strings -Wno-unused-function -Wreserved-identifier -Wshadow -Wstrict-prototypes -Wundef -o CMakeFiles/secp256k1.dir/secp256k1.c.o -c /path/to/odysseus/examples/reports/verified/sort-return-zero-8427077850/work/source/src/secp256k1.c",
+  "file": "/path/to/odysseus/examples/reports/verified/sort-return-zero-8427077850/work/source/src/secp256k1.c",
+  "output": "src/CMakeFiles/secp256k1.dir/secp256k1.c.o"
+},
+{
+  "directory": "/path/to/odysseus/examples/reports/verified/sort-return-zero-8427077850/work/mutant-build/src",
+  "command": "/usr/bin/cc -DCOMB_BLOCKS=43 -DCOMB_TEETH=6 -DECMULT_WINDOW_SIZE=15 -DENABLE_MODULE_ECDH=1 -DENABLE_MODULE_ELLSWIFT=1 -DENABLE_MODULE_EXTRAKEYS=1 -DENABLE_MODULE_MUSIG=1 -DENABLE_MODULE_SCHNORRSIG=1 -DSUPPORTS_CONCURRENCY=1  -O2 -g  -std=c90 -arch arm64 -Wall -pedantic -Wcast-align -Wconditional-uninitialized -Wextra -Wnested-externs -Wno-long-long -Wno-overlength-strings -Wno-unused-function -Wreserved-identifier -Wshadow -Wstrict-prototypes -Wundef -o CMakeFiles/noverify_tests.dir/tests.c.o -c /path/to/odysseus/examples/reports/verified/sort-return-zero-8427077850/work/source/src/tests.c",
+  "file": "/path/to/odysseus/examples/reports/verified/sort-return-zero-8427077850/work/source/src/tests.c",
+  "output": "src/CMakeFiles/noverify_tests.dir/tests.c.o"
+},
+{
+  "directory": "/path/to/odysseus/examples/reports/verified/sort-return-zero-8427077850/work/mutant-build/src",
+  "command": "/usr/bin/cc -DCOMB_BLOCKS=43 -DCOMB_TEETH=6 -DECMULT_WINDOW_SIZE=15 -DENABLE_MODULE_ECDH=1 -DENABLE_MODULE_ELLSWIFT=1 -DENABLE_MODULE_EXTRAKEYS=1 -DENABLE_MODULE_MUSIG=1 -DENABLE_MODULE_SCHNORRSIG=1 -DSUPPORTS_CONCURRENCY=1 -DVERIFY  -O2 -g  -std=c90 -arch arm64 -Wall -pedantic -Wcast-align -Wconditional-uninitialized -Wextra -Wnested-externs -Wno-long-long -Wno-overlength-strings -Wno-unused-function -Wreserved-identifier -Wshadow -Wstrict-prototypes -Wundef -o CMakeFiles/tests.dir/tests.c.o -c /path/to/odysseus/examples/reports/verified/sort-return-zero-8427077850/work/source/src/tests.c",
+  "file": "/path/to/odysseus/examples/reports/verified/sort-return-zero-8427077850/work/source/src/tests.c",
+  "output": "src/CMakeFiles/tests.dir/tests.c.o"
+}
+]

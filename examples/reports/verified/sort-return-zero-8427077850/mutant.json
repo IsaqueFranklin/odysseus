@@ -1,0 +1,6 @@
+{
+  "title": "Report failure after successfully sorting public keys",
+  "location": "src/secp256k1.c:350 \u2014 secp256k1_ec_pubkey_sort",
+  "explanation": "Change the final success return from 1 to 0 while leaving sorting and argument checks unchanged.",
+  "based_on": "libsecp256k1 v0.7.1 (1a53f4961f337b4d166c25fce72ef0dc88806618)"
+}
