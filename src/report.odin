@@ -13,11 +13,11 @@ save_report :: proc(e: ^Experiment) -> bool {
     fmt.sbprintf(&b, "# %s\n\nOutcome: %s\n\nOriginal: %s\n\n", e.id, e.outcome, e.original)
     fmt.sbprintf(&b, "**%s**\n\nLocation: `%s`\n\n%s\n\n", e.metadata.title, e.metadata.location, e.metadata.explanation)
     fmt.sbprintf(&b, "## Interpretation\n\n%s\n\n", e.reason)
-    strings.write_string(&b, "A survivor is only an observation about this build and workload. It is not proof of a bug or a missing test. A detected assertion is evidence of a behavioral difference, not a security claim. Build failures and timeouts are not detected mutants.\n\n")
+    strings.write_string(&b, "Verdicts apply only to the recorded build configuration and workload. Build failures and timeouts are reported separately from assertion detections.\n\n")
     fmt.sbprintf(&b, "## Inputs\n\n- Repository: `%s`\n- Resolved commit: `%s`\n- Selected executables: `%s`\n- Native arguments: `%s`\n- Separate test improvement: `%v`\n- Timeouts (setup / build / test): %d / %d / %d seconds\n- Cleanup: %s\n\n", e.config.repo, e.commit, e.config.tests, command_line(e.config.test_args[:]), e.config.test_patch != "", e.config.setup_timeout, e.config.build_timeout, e.config.test_timeout, e.cleanup)
     patch, _ := read_text(join(e.directory, "change.patch"))
     fmt.sbprintf(&b, "## Concrete edit\n\n```diff\n%s```\n\n", patch)
-    strings.write_string(&b, "## Commands and complete logs\n\nThe commands below show the historical private paths; those source/build trees have been discarded. Use reproduce to create new ones. stdout and stderr share each log.\n\n")
+    strings.write_string(&b, "## Commands and logs\n\nEach log captures combined stdout and stderr. Temporary source and build directories shown below are removed after the run.\n\n")
     for s in e.steps {
         fmt.sbprintf(&b, "### %s\n\n- Log: [%s](%s)\n- Exit: %d; signal: %d; timeout: %v; infrastructure error: `%s`\n\n```sh\ncd %s\n%s\n```\n\n", s.name, s.log, s.log, s.result.exit_code, s.result.signal, s.result.timed_out, s.result.error, quote(s.cwd), command_line(s.command))
         output, _ := read_text(join(e.directory, s.log))
@@ -31,10 +31,12 @@ save_report :: proc(e: ^Experiment) -> bool {
         }
     }
     exe, _ := os.get_executable_path(context.allocator)
-    fmt.sbprintf(&b, "## Reproduce\n\n```sh\n%s reproduce %s\n```\n\nThis reuses the pinned commit, saved mutation and saved test patch, and the same test/build arguments. It needs the repository (override with `--repo PATH` if moved), Git, CMake, make and a C compiler. Toolchains and environment are not hermetically captured. Inspect `result.json`, `change.patch`, `mutant.json`, and the build evidence for all recorded inputs.\n", quote(exe), quote(e.directory))
+    fmt.sbprintf(&b, "## Reproduce\n\n```sh\n%s reproduce %s\n```\n\nReplays this run using the pinned commit, archived patches, and recorded CMake/test arguments. Pass `--repo PATH` if the repository has moved. See `result.json`, `change.patch`, `mutant.json`, and the saved CMake files for full inputs.\n", quote(exe), quote(e.directory))
     return write_text(join(e.directory, "report.md"), strings.to_string(b))
 }
 
+// Own the durable result directory and archived inputs here. The separate
+// execute_experiment procedure owns only its disposable work/ subtree.
 run_single :: proc(c: Config, id, input_dir: string) -> int {
     m, err := load_metadata(input_dir)
     if err != "" { fmt.eprintln(err); return 2 }
