@@ -1,0 +1,33 @@
+diff --git a/src/tests.c b/src/tests.c
+--- a/src/tests.c
++++ b/src/tests.c
+@@ -6629,7 +6629,7 @@
+     for (i = 0; i < n_pk; i++) {
+         pk_test[i] = &pk[pk_order[i]];
+     }
+-    secp256k1_ec_pubkey_sort(CTX, pk_test, n_pk);
++    CHECK(secp256k1_ec_pubkey_sort(CTX, pk_test, n_pk) == 1);
+     for (i = 0; i < n_pk; i++) {
+         CHECK(secp256k1_memcmp_var(pk_test[i], &pk[i], sizeof(*pk_test[i])) == 0);
+     }
+@@ -6775,6 +6775,11 @@
+     test_sort();
+     test_sort_vectors();
+ }
++
++/* Focused target: exercise the helper's return-value assertion in isolation. */
++static void run_sort_return_value_regression(void) {
++    test_sort();
++}
+ 
+ 
+ static void run_random_pubkeys(void) {
+@@ -7754,6 +7759,7 @@
+ static const struct tf_test_entry tests_ecdsa[] = {
+     CASE(ec_illegal_argument_tests),
+     CASE(pubkey_comparison),
+     CASE(pubkey_sort),
++    CASE(sort_return_value_regression),
+     CASE(random_pubkeys),
+     CASE(ecdsa_der_parse),
+     CASE(ecdsa_sign_verify),
