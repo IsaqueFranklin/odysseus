@@ -1,0 +1,18 @@
+cmake_minimum_required(VERSION 3.20)
+project(odysseus NONE)
+find_program(ODIN_EXECUTABLE odin REQUIRED)
+file(GLOB ODIN_SOURCES CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/src/*.odin")
+set(HARNESS "${CMAKE_BINARY_DIR}/odysseus")
+add_custom_command(OUTPUT "${HARNESS}"
+  COMMAND "${ODIN_EXECUTABLE}" build "${CMAKE_SOURCE_DIR}/src" "-out:${HARNESS}" -o:speed
+  DEPENDS ${ODIN_SOURCES} VERBATIM)
+add_custom_target(harness ALL DEPENDS "${HARNESS}")
+enable_testing()
+add_test(NAME unit COMMAND "${ODIN_EXECUTABLE}" test "${CMAKE_SOURCE_DIR}/src" "-out:${CMAKE_BINARY_DIR}/unit-tests" -define:ODIN_TEST_THREADS=1)
+add_test(NAME integration COMMAND sh "${CMAKE_SOURCE_DIR}/tests/integration.sh" "${HARNESS}" "${CMAKE_SOURCE_DIR}")
+add_test(NAME cancellation COMMAND sh "${CMAKE_SOURCE_DIR}/tests/cancel.sh" "${HARNESS}" "${CMAKE_SOURCE_DIR}")
+add_test(NAME cancellation_sigint COMMAND sh "${CMAKE_SOURCE_DIR}/tests/cancel.sh" "${HARNESS}" "${CMAKE_SOURCE_DIR}" INT original)
+add_test(NAME cancellation_mutant COMMAND sh "${CMAKE_SOURCE_DIR}/tests/cancel.sh" "${HARNESS}" "${CMAKE_SOURCE_DIR}" TERM mutant)
+add_test(NAME cancellation_mutant_sigint COMMAND sh "${CMAKE_SOURCE_DIR}/tests/cancel.sh" "${HARNESS}" "${CMAKE_SOURCE_DIR}" INT mutant)
+set_tests_properties(unit integration PROPERTIES TIMEOUT 120)
+set_tests_properties(cancellation cancellation_sigint cancellation_mutant cancellation_mutant_sigint PROPERTIES TIMEOUT 20)
