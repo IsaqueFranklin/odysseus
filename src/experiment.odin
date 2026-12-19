@@ -92,45 +92,100 @@ build_and_test :: proc(e: ^Experiment, source, build, phase: string) -> (string,
     return overall, reason
 }
 
+// This is the experiment's control flow; the helpers above perform one phase.
+// Start with a blocked outcome. Only a complete baseline -> mutant run replaces
+// it with a valid mutation result. Early returns still execute workspace cleanup.
 execute_experiment :: proc(e: ^Experiment) {
     e.outcome = "infrastructure-error"
     e.original = "not run"
     c := e.config
+
+    // 1. Own a private workspace. The durable report directory is its parent,
+    // so cleanup removes source/build files but leaves logs and archived inputs.
     work := join(e.directory, "work")
-    if os.make_directory(work) != nil { e.reason = "cannot create private workspace"; return }
+    if os.make_directory(work) != nil {
+        e.reason = "cannot create private workspace"
+        return
+    }
     defer {
         if err := os.remove_all(work); err != nil {
             e.cleanup = fmt.aprintf("FAILED: %v; remove %s manually", err, work)
             e.outcome = "infrastructure-error"
-        } else { e.cleanup = "private source and both build trees discarded" }
+        } else {
+            e.cleanup = "private source and both build trees discarded"
+        }
     }
+
+    // 2. Pin committed input, then check it out in a separate repository.
+    // c.repo is only read; every checkout/apply below operates on source.
     r, text := step(e, "resolve-revision", c.repo,
         []string{"git", "rev-parse", "--verify", "--end-of-options", fmt.aprintf("%s%s", c.revision, "^{commit}")}, c.setup_timeout)
-    if !command_ok(r) { e.reason = "could not resolve the requested Git commit"; return }
+    if !command_ok(r) {
+        e.reason = "could not resolve the requested Git commit"
+        return
+    }
     e.commit = strings.trim_space(text)
-    if len(e.commit) != 40 && len(e.commit) != 64 { e.reason = "unexpected Git object ID"; return }
+    if len(e.commit) != 40 && len(e.commit) != 64 {
+        e.reason = "unexpected Git object ID"
+        return
+    }
     source := join(work, "source")
     r, _ = step(e, "clone", work,
         []string{"git", "-c", "core.hooksPath=/dev/null", "clone", "--quiet", "--no-hardlinks", "--no-checkout", "--", c.repo, source}, c.setup_timeout)
-    if !command_ok(r) { e.reason = "isolated Git clone failed"; return }
+    if !command_ok(r) {
+        e.reason = "isolated Git clone failed"
+        return
+    }
     r, _ = step(e, "checkout", work,
         []string{"git", "-c", "core.hooksPath=/dev/null", "-C", source, "checkout", "--detach", e.commit}, c.setup_timeout)
-    if !command_ok(r) { e.reason = "checkout of the pinned commit failed"; return }
+    if !command_ok(r) {
+        e.reason = "checkout of the pinned commit failed"
+        return
+    }
+
+    // 3. A test improvement belongs to BOTH versions. Apply it before testing
+    // the original; the production mutation has not been applied at this point.
     if c.test_patch != "" {
         r, _ = step(e, "apply-test-improvement", source, []string{"git", "apply", "--check", "--", join(e.directory, "test-improvement.patch")}, c.setup_timeout)
-        if !command_ok(r) { e.reason = "test improvement does not apply cleanly"; return }
+        if !command_ok(r) {
+            e.reason = "test improvement does not apply cleanly"
+            return
+        }
         r, _ = step(e, "test-improvement", source, []string{"git", "apply", "--", join(e.directory, "test-improvement.patch")}, c.setup_timeout)
-        if !command_ok(r) { e.reason = "cannot apply test improvement"; return }
+        if !command_ok(r) {
+            e.reason = "cannot apply test improvement"
+            return
+        }
     }
+
+    // 4. Baseline gate: any original failure stops before mutation.
     status, reason := build_and_test(e, source, join(work, "baseline-build"), "original")
-    if status != "passed" { e.original = status; e.reason = fmt.aprintf("original did not pass: %s; mutant not applied", reason); return }
+    if status != "passed" {
+        e.original = status
+        e.reason = fmt.aprintf("original did not pass: %s; mutant not applied", reason)
+        return
+    }
     e.original = "passed"
+
+    // 5. Apply exactly the archived implementation patch, without changing tests.
     r, _ = step(e, "check-mutant", source, []string{"git", "apply", "--check", "--", join(e.directory, "change.patch")}, c.setup_timeout)
-    if !command_ok(r) { e.reason = "mutation patch does not apply cleanly to this revision (or conflicts with the test improvement)"; return }
+    if !command_ok(r) {
+        e.reason = "mutation patch does not apply cleanly to this revision (or conflicts with the test improvement)"
+        return
+    }
     r, _ = step(e, "apply-mutant", source, []string{"git", "apply", "--", join(e.directory, "change.patch")}, c.setup_timeout)
-    if !command_ok(r) { e.reason = "mutation patch could not be applied"; return }
+    if !command_ok(r) {
+        e.reason = "mutation patch could not be applied"
+        return
+    }
+
+    // 6. Use the SAME configuration/argv but a NEW build tree. Passing the
+    // changed implementation means survival only for this recorded workload.
     status, reason = build_and_test(e, source, join(work, "mutant-build"), "mutant")
-    if status == "passed" { status = "survived" }
+    if status == "passed" {
+        status = "survived"
+    }
     e.outcome = status
     e.reason = reason
+    // The workspace defer runs before run_single writes the final reports.
 }

@@ -6,6 +6,8 @@ import "core:os"
 import "core:path/filepath"
 import "core:strings"
 
+// These records are plain data, not objects with hidden lifecycle methods.
+// Their field names also form the result.json format used by reproduce.
 Metadata :: struct {
     title: string,
     location: string,
