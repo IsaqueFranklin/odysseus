@@ -62,10 +62,20 @@ build_and_test :: proc(e: ^Experiment, source, build, phase: string) -> (string,
     c := e.config
     configure := make([dynamic]string)
 
+    //Modules are passed explicitly. Upstream leaves recovery OFF, and other
+    //defaults can change between releases. Later --cmake-arg values override.
+    //silentpayments is unused (a warning, not a configure failure) before it exists.
     append(&configure, "cmake", "-S", source, "-B", build, "-G", "Unix Makefiles",
         "-DCMAKE_BUILD_TYPE=RelWithDebInfo", "-DSECP256K1_BUILD_TESTS=ON",
         "-DSECP256K1_BUILD_BENCHMARK=OFF", "-DSECP256K1_BUILD_EXHAUSTIVE_TESTS=OFF",
-        "-DSECP256K1_BUILD_CTIME_TESTS=OFF", "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON")
+        "-DSECP256K1_BUILD_CTIME_TESTS=OFF", "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DSECP256K1_ENABLE_MODULE_ECDH=ON",
+        "-DSECP256K1_ENABLE_MODULE_RECOVERY=ON",
+        "-DSECP256K1_ENABLE_MODULE_EXTRAKEYS=ON",
+        "-DSECP256K1_ENABLE_MODULE_SCHNORRSIG=ON",
+        "-DSECP256K1_ENABLE_MODULE_MUSIG=ON",
+        "-DSECP256K1_ENABLE_MODULE_ELLSWIFT=ON",
+        "-DSECP256K1_ENABLE_MODULE_SILENTPAYMENTS=ON")
 
     append(&configure, ..c.cmake_args[:])
     r, _ := step(e, fmt.aprintf("%s-configure", phase), source, configure[:], c.build_timeout)

@@ -30,7 +30,9 @@ Options:
 Default native arguments:
   --iterations=1 --seed=00000000000000000000000000000001 --log=1 --jobs=0
 When using --test-arg, include your desired iterations, seed and --log=1.
-Bundled mutants still need --revision v0.7.1.
+Configure always enables the optional modules explicitly, including recovery
+(upstream default OFF) and silentpayments. Bundled mutants still need
+--revision v0.7.1; silentpayments is only a CMake warning on that release.
 A completed experiment exits 0; invalid input/baseline/infrastructure exits 2.`)
 }
 
