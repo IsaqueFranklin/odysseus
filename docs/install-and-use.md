@@ -64,15 +64,25 @@ The CTest suite runs Odin unit tests alongside C/CMake/Git integration and signa
 
 ## Setting up libsecp256k1
 
-Clone libsecp256k1 into a separate checkout (or reuse an existing local clone):
+Clone libsecp256k1 into a separate checkout (or reuse an existing local clone). The default revision is `master`, so that checkout must contain the `master` ref. The bundled mutants were written against `v0.7.1` and still need that revision explicitly:
 
 ```sh
-git clone --depth 1 --branch v0.7.1 https://github.com/bitcoin-core/secp256k1.git _deps/secp256k1
+git clone https://github.com/bitcoin-core/secp256k1.git _deps/secp256k1
 ./build/odysseus list
 ./build/odysseus run-all --repo _deps/secp256k1 --revision v0.7.1
 ```
 
-Odysseus reads only the specified committed revision from `--repo`; working-tree edits and untracked files in your checkout are ignored and untouched. Pass `--revision v0.7.1` explicitly when running the bundled mutants, as `based_on` in `mutant.json` is informational and other revisions may not match the patch context.
+Odysseus reads only the specified committed revision from `--repo`; working-tree edits and untracked files in your checkout are ignored and untouched. A shallow clone of only `v0.7.1` cannot resolve the default `master` revision. Omit `--revision` (or pass `--revision master`) when the experiment should follow upstream master. `based_on` in `mutant.json` is informational and other revisions may not match the patch context.
+
+`--cmake-arg` values are appended after the built-in configure flags and can override them. Those built-in flags keep benchmarks, exhaustive tests, and ctime tests off, and enable every optional module explicitly:
+
+- `-DSECP256K1_ENABLE_MODULE_ECDH=ON`
+- `-DSECP256K1_ENABLE_MODULE_RECOVERY=ON` (upstream default is OFF)
+- `-DSECP256K1_ENABLE_MODULE_EXTRAKEYS=ON`
+- `-DSECP256K1_ENABLE_MODULE_SCHNORRSIG=ON`
+- `-DSECP256K1_ENABLE_MODULE_MUSIG=ON`
+- `-DSECP256K1_ENABLE_MODULE_ELLSWIFT=ON`
+- `-DSECP256K1_ENABLE_MODULE_SILENTPAYMENTS=ON` (CMake warns and ignores this on revisions that do not declare the option, including v0.7.1)
 
 ## Selecting test targets and arguments
 

@@ -4,7 +4,7 @@ A patch-based mutation testing harness for [libsecp256k1](https://github.com/bit
 
 Odysseus evaluates explicit source patches against libsecp256k1's native test executables (`tests` and `noverify_tests`). Each run clones a committed revision into an isolated temporary workspace, verifies the unmutated baseline, applies a single patch, rebuilds from a clean build directory, and records the full logs and verdict.
 
-The bundled mutants target **libsecp256k1 v0.7.1** (`1a53f4961f337b4d166c25fce72ef0dc88806618`).
+The bundled mutants target **libsecp256k1 v0.7.1** (`1a53f4961f337b4d166c25fce72ef0dc88806618`). New experiments default to `--revision master`, and every configure enables the optional modules explicitly (ECDH, recovery, extrakeys, schnorrsig, musig, ellswift, and silentpayments). Recovery is off in upstream's own default. Pass `--revision v0.7.1` for the bundled collection; on that release the silentpayments flag is only a CMake warning.
 
 ## Getting started
 
@@ -18,10 +18,10 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-Clone libsecp256k1 `v0.7.1` into a separate checkout (Odysseus only reads committed state from this repository and never modifies it):
+Clone libsecp256k1 into a separate checkout that contains `master` (Odysseus only reads committed state from this repository and never modifies it). A shallow clone of only the latest stable tag cannot resolve the default revision. The bundled patches below still pass `--revision v0.7.1`:
 
 ```sh
-git clone --depth 1 --branch v0.7.1 https://github.com/bitcoin-core/secp256k1.git _deps/secp256k1
+git clone https://github.com/bitcoin-core/secp256k1.git _deps/secp256k1
 ```
 
 List the available mutants and run an experiment:
