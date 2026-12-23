@@ -16,7 +16,7 @@ usage :: proc() {
 
 Options:
   --repo DIR              local Git repository (required for run/run-all)
-  --revision REF          commit/tag to test; default HEAD (committed files only)
+  --revision REF          commit/tag to test; default master (committed files only)
   --mutants DIR           editable collection; default ./mutants
   --output DIR            reports and logs; default ./results
   --tests WHICH           tests, noverify_tests, or both (default both)
@@ -27,16 +27,17 @@ Options:
   --build-timeout SEC     each configure/build limit (default 180)
   --test-timeout SEC      each test executable limit (default 30)
 
-Default native arguments (libsecp v0.7.1):
+Default native arguments:
   --iterations=1 --seed=00000000000000000000000000000001 --log=1 --jobs=0
 When using --test-arg, include your desired iterations, seed and --log=1.
+Bundled mutants still need --revision v0.7.1.
 A completed experiment exits 0; invalid input/baseline/infrastructure exits 2.`)
 }
 
 parse_options :: proc(args: []string) -> (c: Config, error: string) {
     //here we are defaulting some variables inside the Config struct in model.odin
     c = Config{
-      revision="HEAD", 
+      revision="master",
       mutants="mutants", 
       output="results", 
       tests="both", 

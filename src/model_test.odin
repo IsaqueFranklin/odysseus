@@ -33,6 +33,8 @@ input_validation :: proc(t: ^testing.T) {
     testing.expect(t, !valid_id("") && !valid_id("Upper") && !valid_id("a/b"))
     testing.expect(t, valid_commit("1a53f4961f337b4d166c25fce72ef0dc88806618"))
     testing.expect(t, !valid_commit("HEAD") && !valid_commit("zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"))
+    defaults, defaults_err := parse_options([]string{})
+    testing.expect(t, defaults_err == "" && defaults.revision == "master")
     c, err := parse_options([]string{"--test-arg", "--target=pubkey_sort", "--tests", "tests"})
     testing.expect(t, err == "" && c.tests == "tests" && len(c.test_args) == 1 && c.test_args[0] == "--target=pubkey_sort")
     _, problem := parse_options([]string{"--build-timeout", "zero"})
