@@ -7,9 +7,9 @@ Odysseus evaluates concrete source patches ("mutants") against libsecp256k1's na
 For each mutant, `odysseus run` executes the following sequence:
 
 1. **Archive inputs:** Creates a unique result directory and copies `mutant.json`, `change.patch`, and (if given) `test-improvement.patch` into it.
-2. **Isolate source:** Resolves `--revision` to a full Git commit SHA, clones `--repo` with `--no-hardlinks --no-checkout` into `RESULT/work/source`, and detaches `HEAD` at that commit. Your source checkout is never modified.
+2. **Isolate source:** Resolves `--revision` (default `master`, not `HEAD` and not the latest stable tag) to a full Git commit SHA, clones `--repo` with `--no-hardlinks --no-checkout` into `RESULT/work/source`, and detaches `HEAD` at that commit. Your source checkout is never modified.
 3. **Apply test patch (optional):** If `--test-patch` was provided, verifies and applies it to `work/source` so both baseline and mutant share the same tests.
-4. **Baseline build and test:** Configures a clean `work/baseline-build` tree, compiles the requested targets (`tests`, `noverify_tests`, or both), and runs each binary with the recorded arguments.
+4. **Baseline build and test:** Configures a clean `work/baseline-build` tree with tests on and benchmarks, exhaustive tests, and ctime tests off. Optional modules are enabled explicitly (ECDH, recovery, extrakeys, schnorrsig, musig, ellswift, silentpayments); recovery is off in upstream's default, and silentpayments is only a warning on revisions that do not declare it. The requested targets (`tests`, `noverify_tests`, or both) are compiled and each binary runs with the recorded arguments.
 5. **Baseline gate:** If any baseline step fails, the run stops immediately without applying the mutant.
 6. **Apply mutant:** Runs `git apply --check` and `git apply` with the archived `change.patch`. Any patch mismatch stops the run as an infrastructure error.
 7. **Mutant build and test:** Configures a separate clean `work/mutant-build` tree, builds the same targets, and runs the same commands. If compilation fails, no tests are executed.

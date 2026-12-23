@@ -9,7 +9,7 @@ repo="$scratch/repo with spaces"
 collection="$scratch/mutants"
 mkdir -p "$repo" "$collection"
 cp "$project/tests/fixture/"* "$repo/"
-git -C "$repo" init -q
+git -C "$repo" init -q -b master
 git -C "$repo" add .
 git -C "$repo" -c user.name=Fixture -c user.email=fixture@example.invalid -c commit.gpgsign=false commit -qm initial
 make_mutant() {
@@ -27,6 +27,14 @@ run detected detected
 r=$(report detected)
 grep -q 'Outcome: detected' "$r"
 grep -q 'Original: passed' "$r"
+grep -q 'master\^{commit}' "$r"
+grep -q -- '-DSECP256K1_ENABLE_MODULE_ECDH=ON' "$r"
+grep -q -- '-DSECP256K1_ENABLE_MODULE_RECOVERY=ON' "$r"
+grep -q -- '-DSECP256K1_ENABLE_MODULE_EXTRAKEYS=ON' "$r"
+grep -q -- '-DSECP256K1_ENABLE_MODULE_SCHNORRSIG=ON' "$r"
+grep -q -- '-DSECP256K1_ENABLE_MODULE_MUSIG=ON' "$r"
+grep -q -- '-DSECP256K1_ENABLE_MODULE_ELLSWIFT=ON' "$r"
+grep -q -- '-DSECP256K1_ENABLE_MODULE_SILENTPAYMENTS=ON' "$r"
 test ! -d "$(dirname "$r")/work"
 test -z "$(git -C "$repo" status --porcelain)"
 printf '%s\n' 'PASS: baseline, detection, cleanup, checkout unchanged'

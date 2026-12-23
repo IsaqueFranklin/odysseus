@@ -13,7 +13,7 @@ trap 'if [ -n "$pid" ]; then kill -TERM "$pid" 2>/dev/null || :; fi; rm -rf "$sc
 mkdir -p "$scratch/repo" "$scratch/mutants/cancel"
 cp "$project/tests/fixture/"* "$scratch/repo/"
 printf '%s\n' "#define VALUE $original_value" > "$scratch/repo/value.h"
-git -C "$scratch/repo" init -q
+git -C "$scratch/repo" init -q -b master
 git -C "$scratch/repo" add .
 git -C "$scratch/repo" -c user.name=Fixture -c user.email=fixture@example.invalid -c commit.gpgsign=false commit -qm timeout
 printf '%s\n' '{"title":"Cancellation fixture","location":"value.h","explanation":"Cancel a sleeping native workload."}' > "$scratch/mutants/cancel/mutant.json"
