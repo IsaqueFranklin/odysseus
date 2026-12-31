@@ -103,15 +103,67 @@ accepting it, generating `change.patch`, or compiling/running a mutated build:
      a lead, not an accepted candidate; do not generate or execute it until the
      uncertainty is resolved. Never claim it is novel.
 
-Recheck this gate if the candidate's invariant, target revision, or upstream
-state changes. Patch authoring and execution below apply only to accepted
+Recheck this gate immediately before execution and before proposing an upstream
+contribution; update the evidence if the invariant, target revision, or upstream
+state has changed. Patch authoring and execution below apply only to accepted
 candidates; existing survivors must also pass the gate before being presented
 as new contribution opportunities.
 
+### Deduplicate by behavioral invariant
+
+Before acceptance, compare with current candidates, prior campaign records,
+curated mutants, and rejected findings. Group by the contract, relevant input
+class or call sequence, observable obligation, and missing test assertion — not
+by patch text, operator, function name, or mutant ID. Use a stable finding ID for
+that invariant and retain one best justified representative mutation. Different
+syntactic edits exposing the same underlying gap are **one finding**, not new
+contribution opportunities. Explain any genuinely independent invariant in the
+same function; file overlap alone is not duplication.
+
+### Required candidate evidence record
+
+Maintain `<mutants-dir>/candidate-review.md` as a collection-root review ledger,
+not as a mutant directory. Create it before accepting candidates; retain concise
+rejection reasons and unverified leads there too so later searches do not repeat
+known dead ends. Do not add unsupported fields to `mutant.json` or change the CLI
+schema. Every accepted candidate must have a completed record containing:
+
+- **Identity and scope:** finding/invariant ID, representative mutant ID, target
+  commit SHA, production location, original expression and proposed edit, and
+  the plausible human mistake or regression modeled.
+- **Violated invariant:** the precise behavioral obligation and its contract or
+  implementation/caller references (`path:line` at the recorded revision).
+- **Non-equivalence evidence:** a reachable supported input/call sequence,
+  expected original result, divergent mutated result, and code-path reasoning.
+  Distinguish source-level evidence from executed validation; unsupported
+  assumptions leave the candidate unverified.
+- **Why tests might miss it:** named tests and configurations inspected, which
+  input or observable assertion is missing, and why other tests do not already
+  cover it. Label survival as a hypothesis until execution confirms it.
+- **Upstream investigation:** canonical repository, checked date, target and
+  current upstream SHAs, actual search queries/scopes (including no-result
+  searches), PR/issue/discussion URLs and commit SHAs inspected. For each
+  relevant hit, summarize the description/diff/discussion evidence and whether
+  it addresses this same invariant; record access failures, not guessed results.
+- **Novelty rationale and decision:** accepted/rejected/unverified, why the gap
+  appears unaddressed within the investigated scope, and remaining limitations.
+  An empty search result alone is not sufficient justification.
+- **Deduplication:** prior records compared, equivalent candidate IDs grouped
+  under this finding, and why any neighboring findings are behaviorally distinct.
+- **Practical test improvement:** proposed native test location, supported input
+  case, precise assertion, and why it is deterministic, focused, maintainable,
+  and suitable for upstream. Record the planned original-pass/mutant-fail check;
+  do not claim it was run until there are logs.
+
+Missing evidence blocks acceptance and execution. Update the record with actual
+commands, configurations, result paths, and verdicts as the workflow proceeds;
+keep screening decisions separate from Odysseus execution outcomes.
+
 ## 2. Author `mutant.json` and `change.patch`
 
-Follow [docs/adding-mutants.md](../../../docs/adding-mutants.md) for the exact
-directory and metadata format:
+Only proceed with accepted, deduplicated candidates whose evidence records are
+complete. Follow [docs/adding-mutants.md](../../../docs/adding-mutants.md)
+for the exact directory and metadata format:
 
 - Use a separate directory (e.g., `tmp-mutants/<id>/`) with `--mutants` for
   exploratory campaigns. Only write into `mutants/` when adding to the curated
@@ -131,7 +183,9 @@ directory and metadata format:
 
 ## 3. Run and Read the Verdict
 
-Run the mutant with Odysseus (unless the user asked only to author the patch):
+Recheck acceptance and the upstream evidence before running; do not execute
+rejected, duplicate, or unverified candidates. Run an accepted mutant with
+Odysseus (unless the user asked only to author the patch):
 
 ```sh
 ./build/odysseus run <id> \
@@ -156,8 +210,8 @@ Handle each `outcome`:
 
 Never treat a `survived` result as a confirmed missing test without verifying
 why it passed. Read
-[docs/investigating-survivors.md](../../../docs/investigating-survivors.md) and
-check all three questions:
+[docs/investigating-survivors.md](../../../docs/investigating-survivors.md)
+and check all three questions:
 
 1. **Was it compiled?** Check `mutant-CMakeCache.txt`,
    `mutant-compile_commands.json`, and `#ifdef` guards (`src/tests.c` includes
@@ -168,3 +222,34 @@ check all three questions:
 3. **Was the effect checked?** Distinguish an equivalent mutation or redundant
    check from a genuine gap in documented API behavior, and report the evidence
    clearly to the user.
+
+After these checks, refresh the upstream novelty investigation using the exact
+observed gap; survival may reveal a different invariant from the original
+hypothesis. Re-screen and deduplicate that invariant before further candidate
+execution or reporting it as actionable. If upstream already addresses it,
+retain the execution evidence but reject it as a new contribution opportunity.
+If upstream cannot be checked, mark novelty unverified even if survival is real.
+
+For an actionable survivor, validate the focused test improvement separately
+from `change.patch`, following
+[docs/contributing-tests.md](../../../docs/contributing-tests.md). Show that
+the test passes on the original implementation and fails on the mutant at the
+intended assertion, with the same workload and build configuration. A proposed
+but unexecuted test is not a validated improvement. Before proposing it upstream,
+check current upstream state again and verify the test on the current unmutated
+upstream revision too; an old-revision survivor alone is not an upstream gap.
+
+### Report findings, not survivor volume
+
+Report one finding per behavioral invariant with its representative mutant,
+completed evidence record, upstream references and screening date, actual
+execution outcome, validated test improvement (or what remains unexecuted), and
+limitations. Keep rejected overlaps, duplicates, and unverified leads separate
+from accepted findings. Distinguish candidates from confirmed coverage gaps;
+do not report build failures, timeouts, or missing execution as survivors.
+
+If nothing passes all gates, report **no accepted novel candidates**, summarize
+why (for example, existing upstream coverage or unavailable evidence), and stop.
+Do not manufacture replacements or inflate a contribution count with syntactic
+variants. A small number of well-supported improvements, including zero, is the
+intended outcome.
