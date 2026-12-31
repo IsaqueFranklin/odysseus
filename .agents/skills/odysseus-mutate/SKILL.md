@@ -13,32 +13,100 @@ Use Odysseus (`./build/odysseus`) as the deterministic evaluation oracle for
 `libsecp256k1` mutations. Keep the `--repo` checkout untouched and generate all
 patches from a throwaway clone.
 
+**Objective:** discover previously unaddressed, actionable test coverage gaps
+that can support meaningful upstream contributions, not maximize surviving
+mutants. Prefer no candidates over redundant or poorly justified ones. Historical
+or instructional mutants are not evidence of new contribution opportunities.
+
 ## Prerequisites
 
-1. Verify `./build/odysseus` exists; if not, build it:
-   `cmake -S . -B build && cmake --build build`
-2. Locate the local `libsecp256k1` checkout (typically `_deps/secp256k1`) and
-   confirm the target `--revision` (Odysseus defaults to `master`; bundled
-   mutants target `v0.7.1`).
-3. Never edit `--repo` directly — Odysseus clones committed state only.
+1. Locate the local `libsecp256k1` checkout (typically `_deps/secp256k1`) and
+   resolve the target `--revision` to a commit SHA (Odysseus defaults to
+   `master`; bundled mutants target `v0.7.1`). Check branch and working-tree
+   status, and identify the canonical upstream repository and default branch.
+2. Never edit `--repo` directly — Odysseus clones committed state only.
+3. Complete Step 1 before authoring patches or spending resources compiling or
+   executing candidates. After acceptance, verify `./build/odysseus` exists;
+   if not, build it: `cmake -S . -B build && cmake --build build`.
 
 ## 1. Design High-Signal Mutants
 
-Read the target `libsecp256k1` production code and its corresponding tests
-before editing anything. Aim for **one concrete API or behavioral fault per
-mutant**:
+### Meaning and actionability gate
 
-- **High-signal targets:** return values (`1` vs `0`), argument and range
-  validation (`ARG_CHECK`, length/overflow/zero checks), edge cases (zero
-  scalar, point at infinity, invalid parity or prefix), output normalization,
-  and error/cleanup paths.
-- **Avoid:** equivalent mutations (dead code, redundant guards, internal
-  optimizations that preserve observable API behavior), formatting/comment
-  edits, or multi-fault patches.
-- **Build awareness:** code guarded by `#ifdef VERIFY` affects `tests` only,
-  not `noverify_tests`. Odysseus explicitly enables optional modules (`ecdh`,
-  `recovery`, `extrakeys`, `schnorrsig`, `musig`, `ellswift`,
-  `silentpayments`).
+Read the target production code, its definitions and callers, public contracts,
+and corresponding tests before editing anything. Aim for **one concrete API or
+behavioral fault per mutant**. Require all of the following:
+
+- A clearly identifiable correctness, API, or defensive security invariant,
+  supported by the documented contract or implementation and its callers.
+  Keep work to defensive functional correctness, secure implementation, and
+  interoperability; do not investigate cryptanalytic weaknesses or weaken
+  cryptographic protections.
+- A plausible implementation mistake or regression, preferably a localized
+  modification or omission of existing code. Do not invent arbitrary input
+  filters, replacement algorithms, or extra paths just to produce survivors.
+- Demonstrable non-equivalence: identify a reachable, supported input or call
+  sequence and the observable difference between original and mutated behavior.
+  A changed expression or successful build alone is not evidence.
+- A concrete reason the existing suite might miss that difference. Trace the
+  relevant tests across the configured suite, not just the nearest assertion;
+  consider other targets, later vectors, round trips, and build configurations.
+- A focused, maintainable test improvement that checks the invariant using
+  ordinary supported inputs, rather than recognizing the exact mutant patch.
+
+Useful targets include documented return values, output initialization and
+normalization, public argument handling, and error/cleanup paths within the
+permitted scope. Reject equivalent or unreachable mutations, redundant checks,
+formatting/comment edits, multi-fault patches, undefined behavior, and trivial
+or artificial variations that add no meaningful coverage insight. A survivor is
+not automatically useful, non-equivalent, or upstream-worthy. Do not fill a quota.
+
+**Build awareness:** code guarded by `#ifdef VERIFY` affects `tests` only, not
+`noverify_tests`. Odysseus explicitly enables optional modules (`ecdh`,
+`recovery`, `extrakeys`, `schnorrsig`, `musig`, `ellswift`, `silentpayments`).
+
+### Upstream novelty gate — before acceptance or execution
+
+For each potential coverage gap, investigate current upstream information before
+accepting it, generating `change.patch`, or compiling/running a mutated build:
+
+1. Search upstream pull requests (open, closed, and merged), issues, recent
+   commits on the default branch, and ongoing discussions, including relevant
+   review threads and linked follow-ups. Inspect changes since the target
+   revision as well as recent work: a gap at `v0.7.1` may already be fixed at
+   upstream HEAD. A stale local checkout is not sufficient upstream evidence.
+2. Use multiple searches combining affected function names, test names, the
+   behavioral invariant, and plain-language descriptions of the suspected
+   missing assertion or input case. Search semantic variants too: a different
+   function name or patch spelling can describe the same gap. Record the actual
+   queries, search scope, date, upstream HEAD SHA, and any access limitations.
+3. Read relevant PR descriptions, affected production/test diffs, and pertinent
+   comments or review discussions; inspect issue discussions and commit diffs
+   too. Do not decide from titles, search snippets, or file overlap alone.
+4. Compare the actual behavior covered: would the proposed or merged tests
+   observe this same invariant violation, or would the implementation change
+   eliminate the underlying gap? Record that comparison for each relevant hit.
+   Reject an already-addressed gap even when its PR is still open or the local
+   revision predates the fix. Do not reject merely because a PR touches the same
+   function or module; retain a distinct invariant only with an explicit
+   explanation. A closed, unmerged proposal is not automatically a fix: inspect
+   its disposition and follow-ups. For partial overlap, consider only a clearly
+   separated, still-unaddressed invariant.
+5. Assign a screening decision separately from any eventual execution outcome:
+   - **Accepted:** meaningful, non-equivalent, actionable, and no matching
+     upstream coverage found in the documented investigation. This is a scoped,
+     dated assessment, not proof that no related work exists anywhere.
+   - **Rejected:** low-value, equivalent, redundant, or already addressed; record
+     the reason and supporting references. Do not generate or execute it.
+   - **Unverified:** upstream access failed, relevant diffs/discussions could
+     not be inspected, or novelty/non-equivalence remains uncertain. Keep it as
+     a lead, not an accepted candidate; do not generate or execute it until the
+     uncertainty is resolved. Never claim it is novel.
+
+Recheck this gate if the candidate's invariant, target revision, or upstream
+state changes. Patch authoring and execution below apply only to accepted
+candidates; existing survivors must also pass the gate before being presented
+as new contribution opportunities.
 
 ## 2. Author `mutant.json` and `change.patch`
 
