@@ -181,6 +181,45 @@ for the exact directory and metadata format:
 - Write `<mutants-dir>/<id>/mutant.json` with nonempty `title`, `location`,
   `explanation`, and optional `based_on` (include the resolved commit SHA).
 
+### Required per-mutant rationale (`README.md`)
+
+Every generated mutant must also contain `<mutants-dir>/<id>/README.md`, beside
+`mutant.json` and `change.patch`. Write it before executing or delivering the
+mutant; a collection-level ledger or chat summary alone does not satisfy this
+requirement. Keep it brief: one or two sentences per item, plus concrete source
+and upstream references. Use this outline, with the violated invariant first:
+
+```markdown
+# <mutant-id>: <short title>
+
+- **Violated invariant:** State the precise behavioral obligation, the expected
+  original behavior, and how the mutation breaks it. Cite the contract or source.
+- **Mutation and plausibility:** Target commit SHA, production location, original
+  expression and edit, and the plausible implementation mistake modeled.
+- **Non-equivalence:** Supported input or call sequence and the observable
+  original-versus-mutated difference; explain why that path is reachable.
+- **Why tests might miss it:** Tests/configurations inspected and the missing
+  input case or assertion. Mark survival as a hypothesis until executed.
+- **Upstream investigation:** Checked date and upstream HEAD SHA, search scope,
+  and inspected PR/issue/discussion URLs and commit SHAs. Briefly explain whether
+  relevant hits address this same invariant; disclose access limitations.
+- **Novelty and decision:** Screening decision and why the gap appears
+  unaddressed within the investigated scope, including remaining uncertainty.
+- **Deduplication:** Finding/invariant ID, prior findings compared, and related
+  mutant IDs grouped under the same gap or distinguished from it.
+- **Practical test improvement:** Native test location, supported input, and
+  exact assertion proposed to cover the invariant without recognizing the patch.
+- **Validation status:** What was actually run, commands/configuration and result
+  references, and whether the improved test passed on the original and failed on
+  the mutant. Explicitly mark unexecuted checks as planned, not verified.
+```
+
+Link to the corresponding entry in `../candidate-review.md` for full evidence,
+but answer every item in the README itself; do not substitute a link for the
+invariant or its justification. Keep the README and ledger consistent when
+upstream evidence, screening decisions, or execution results change. This file
+is explanatory documentation, not part of `change.patch` or a new metadata field.
+
 ## 3. Run and Read the Verdict
 
 Recheck acceptance and the upstream evidence before running; do not execute
